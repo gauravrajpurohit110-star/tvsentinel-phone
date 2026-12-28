@@ -150,6 +150,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.headerConnCard).setOnClickListener { showConnectDialog() }
         findViewById<Button>(R.id.btnWelcomeScanQr).setOnClickListener { launchQrScanner() }
         findViewById<Button>(R.id.btnWelcomeManual).setOnClickListener { showConnectDialog() }
+        findViewById<TextView>(R.id.welcomeLinkGithub).setOnClickListener { openExternalUrl("https://github.com/gauravrajpurohit110-star") }
+        findViewById<TextView>(R.id.welcomeLinkLinkedin).setOnClickListener { openExternalUrl("https://www.linkedin.com/in/gaurav-rajpurohit-2795a53b7") }
 
         updateWelcomeVisibility()
         if (prefs.paired && prefs.candidateBaseUrls().isNotEmpty()) {
@@ -217,6 +219,14 @@ class MainActivity : AppCompatActivity() {
     private fun cancelReconnect() {
         reconnectRunnable?.let { mainHandler.removeCallbacks(it) }
         reconnectRunnable = null
+    }
+
+    private fun openExternalUrl(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: Exception) {
+            Toast.makeText(this, url, Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun handleDeepLink() {
