@@ -129,6 +129,26 @@ class TvApiClient(
         }
     }
 
+    fun postBytes(
+        path: String,
+        bytes: ByteArray,
+        contentType: String,
+        extraHeaders: Map<String, String> = emptyMap()
+    ): Result<JSONObject> = withFallback { base ->
+        val builder = Request.Builder()
+            .url("$base$path")
+            .header("X-Tv-Token", prefs.activeToken())
+        extraHeaders.forEach { (k, v) -> builder.header(k, v) }
+        val req = builder
+            .post(bytes.toRequestBody(contentType.toMediaType()))
+            .build()
+        client.newCall(req).execute().use { res ->
+            val body = res.body?.string().orEmpty()
+            if (!res.isSuccessful) error(parseError(res.code, body))
+            if (body.isBlank()) JSONObject() else JSONObject(body)
+        }
+    }
+
     fun getBytes(path: String): Result<ByteArray> = withFallback { base ->
         val req = Request.Builder()
             .url("$base$path")

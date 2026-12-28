@@ -5,785 +5,625 @@
     android:layout_height="match_parent"
     android:background="#080C14">
 
-<LinearLayout
-    android:id="@+id/mainContent"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#080C14"
-    android:orientation="vertical">
-
-    <!-- Top Glassmorphic Header -->
     <LinearLayout
-        android:id="@+id/headerConnCard"
+        android:id="@+id/mainContent"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#0F1624"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="18dp"
-        android:paddingVertical="14dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
+        <!-- Header -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:id="@+id/headerConnCard"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="TvSentinel"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvSubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Tap to pair your TV over Tailscale"
-                android:textColor="#94A3B8"
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge_muted"
+            android:background="#0F1624"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="5dp">
-
-            <View
-                android:id="@+id/connDot"
-                android:layout_width="8dp"
-                android:layout_height="8dp"
-                android:layout_marginEnd="6dp"
-                android:background="@drawable/dot_warn" />
-
-            <TextView
-                android:id="@+id/connLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="OFFLINE"
-                android:textColor="#FBBF24"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#1E293B" />
-
-    <!-- Scrollable Tab Area -->
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <!-- TAB 1: MONITOR -->
-        <ScrollView
-            android:id="@+id/tabMonitor"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="visible">
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="12dp">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-                <!-- Currently Running Hero Card -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TvSentinel"
+                    android:textColor="#FFFFFF"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Tap to pair TV"
+                    android:textColor="#94A3B8"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_muted"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp">
+
+                <View
+                    android:id="@+id/connDot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/dot_warn" />
+
+                <TextView
+                    android:id="@+id/connLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OFFLINE"
+                    android:textColor="#FBBF24"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E293B" />
+
+        <!-- Tabs -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- TAB 1: HOME (Monitor + Bedtime Timer + Daily Usage Report) -->
+            <ScrollView
+                android:id="@+id/tabHome"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="visible">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_phone_card_accent"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="14dp">
 
+                    <!-- Currently Running Hero Card -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:letterSpacing="0.09"
-                            android:text="CURRENTLY RUNNING"
-                            android:textColor="#38BDF8"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/screenStateBadge"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge_muted"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="3dp"
-                            android:text="—"
-                            android:textColor="#94A3B8"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/activeAppTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:text="Waiting for TV…"
-                        android:textColor="#FFFFFF"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/activeAppPkg"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Connect via Tailscale IP + PIN"
-                        android:textColor="#94A3B8"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/drmPill"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_badge_warn"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="4dp"
-                        android:text="DRM app — live preview will be black"
-                        android:textColor="#FBBF24"
-                        android:textSize="11sp"
-                        android:visibility="gone" />
-                </LinearLayout>
-
-                <!-- Now Playing Card -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_phone_card"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:background="@drawable/bg_phone_card_accent"
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
 
                             <TextView
-                                android:layout_width="wrap_content"
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
+                                android:layout_weight="1"
                                 android:letterSpacing="0.09"
-                                android:text="NOW PLAYING"
-                                android:textColor="#64748B"
+                                android:text="WATCHING NOW"
+                                android:textColor="#38BDF8"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
 
                             <TextView
-                                android:id="@+id/mediaStateBadge"
+                                android:id="@+id/screenStateBadge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
                                 android:background="@drawable/bg_badge_muted"
-                                android:paddingHorizontal="8dp"
-                                android:paddingVertical="2dp"
-                                android:text="IDLE"
-                                android:textColor="#CBD5E1"
-                                android:textSize="9sp"
+                                android:paddingHorizontal="9dp"
+                                android:paddingVertical="3dp"
+                                android:text="—"
+                                android:textColor="#94A3B8"
+                                android:textSize="10sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
                         <TextView
-                            android:id="@+id/mediaTitle"
+                            android:id="@+id/activeAppTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Nothing playing"
+                            android:layout_marginTop="8dp"
+                            android:text="Waiting for TV…"
                             android:textColor="#FFFFFF"
-                            android:textSize="16sp"
+                            android:textSize="22sp"
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/mediaTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="No title detected yet"
+                            android:textColor="#E2E8F0"
+                            android:textSize="15sp" />
+
+                        <TextView
                             android:id="@+id/mediaSubtitle"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="No active media session"
+                            android:text="Idle"
                             android:textColor="#94A3B8"
                             android:textSize="12sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <androidx.appcompat.widget.AppCompatButton
+                                android:id="@+id/btnOpenDetectedLink"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:background="@drawable/bg_phone_btn"
+                                android:paddingHorizontal="12dp"
+                                android:text="Open Link"
+                                android:textAllCaps="false"
+                                android:textColor="#38BDF8"
+                                android:textSize="11sp"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/drmPill"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_badge_warn"
+                                android:paddingHorizontal="9dp"
+                                android:paddingVertical="3dp"
+                                android:text="DRM app"
+                                android:textColor="#FBBF24"
+                                android:textSize="10sp"
+                                android:visibility="gone" />
+
+                            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+                            <androidx.appcompat.widget.AppCompatButton
+                                android:id="@+id/btnQuickPlayPause"
+                                android:layout_width="48dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_phone_btn_primary"
+                                android:text="⏯"
+                                android:textColor="#06101B"
+                                android:textSize="16sp" />
+                        </LinearLayout>
                     </LinearLayout>
 
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnQuickPlayPause"
-                        android:layout_width="52dp"
-                        android:layout_height="44dp"
-                        android:background="@drawable/bg_phone_btn_primary"
-                        android:text="⏯"
-                        android:textColor="#06101B"
-                        android:textSize="18sp" />
-                </LinearLayout>
-
-                <!-- System Health Card -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_phone_card"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:letterSpacing="0.09"
-                        android:text="SYSTEM HEALTH"
-                        android:textColor="#64748B"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-
+                    <!-- Bedtime / Screen-Time Timer Card -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:orientation="horizontal">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Memory (RAM)" android:textColor="#CBD5E1" android:textSize="13sp" />
-                        <TextView android:id="@+id/ramLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
-                    </LinearLayout>
-                    <ProgressBar
-                        android:id="@+id/ramBar"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="6dp"
-                        android:layout_marginTop="6dp"
-                        android:max="100"
-                        android:progressTint="#38BDF8"
-                        android:progressBackgroundTint="#1E293B" />
+                        android:background="@drawable/bg_phone_card"
+                        android:orientation="vertical"
+                        android:padding="14dp">
 
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:letterSpacing="0.09"
+                                android:text="BEDTIME TIMER"
+                                android:textColor="#38BDF8"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/timerStatusBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_badge_muted"
+                                android:paddingHorizontal="9dp"
+                                android:paddingVertical="2dp"
+                                android:text="OFF"
+                                android:textColor="#94A3B8"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/timerDetailText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="5-min warning banner on TV, then pause &amp; sleep."
+                            android:textColor="#94A3B8"
+                            android:textSize="12sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal">
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTimer15" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="15m" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTimer30" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="30m" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTimer60" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="60m" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTimerClock" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1.2" android:background="@drawable/bg_phone_btn_primary" android:text="Pick Time" android:textAllCaps="false" android:textColor="#06101B" android:textSize="12sp" android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/timerActiveRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTimerPlus15" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginEnd="8dp" android:background="@drawable/bg_phone_btn" android:text="+15 min" android:textAllCaps="false" android:textColor="#34D399" android:textSize="12sp" />
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTimerCancel" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:background="@drawable/bg_phone_btn" android:text="Cancel Timer" android:textAllCaps="false" android:textColor="#FCA5A5" android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Daily Usage Report -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:orientation="horizontal">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Storage" android:textColor="#CBD5E1" android:textSize="13sp" />
-                        <TextView android:id="@+id/storageLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
-                    </LinearLayout>
-                    <ProgressBar
-                        android:id="@+id/storageBar"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="6dp"
-                        android:layout_marginTop="6dp"
-                        android:max="100"
-                        android:progressTint="#34D399"
-                        android:progressBackgroundTint="#1E293B" />
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_phone_card"
+                        android:orientation="vertical"
+                        android:padding="14dp">
 
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:letterSpacing="0.09"
+                                android:text="TODAY'S WATCH TIME"
+                                android:textColor="#38BDF8"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/usageTotalText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0m"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <androidx.appcompat.widget.AppCompatButton
+                                android:id="@+id/btnRefreshUsage"
+                                android:layout_width="wrap_content"
+                                android:layout_height="28dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_phone_btn"
+                                android:paddingHorizontal="10dp"
+                                android:text="↻"
+                                android:textColor="#CBD5E1"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/usageListContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+
+                    <!-- Compact System Health -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:orientation="horizontal">
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_phone_card"
+                        android:orientation="vertical"
+                        android:padding="14dp">
 
-                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UPTIME" android:textColor="#64748B" android:textSize="10sp" />
-                            <TextView android:id="@+id/uptimeLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.09" android:text="SYSTEM HEALTH" android:textColor="#64748B" android:textSize="10sp" android:textStyle="bold" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="RAM" android:textColor="#CBD5E1" android:textSize="12sp" />
+                            <TextView android:id="@+id/ramLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#FFFFFF" android:textSize="12sp" />
                         </LinearLayout>
+                        <ProgressBar android:id="@+id/ramBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="5dp" android:layout_marginTop="4dp" android:max="100" android:progressTint="#38BDF8" android:progressBackgroundTint="#1E293B" />
 
-                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VOLUME" android:textColor="#64748B" android:textSize="10sp" />
-                            <TextView android:id="@+id/monitorVolLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Storage" android:textColor="#CBD5E1" android:textSize="12sp" />
+                            <TextView android:id="@+id/storageLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#FFFFFF" android:textSize="12sp" />
                         </LinearLayout>
+                        <ProgressBar android:id="@+id/storageBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="5dp" android:layout_marginTop="4dp" android:max="100" android:progressTint="#34D399" android:progressBackgroundTint="#1E293B" />
+
+                        <TextView android:id="@+id/sysMetaLine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Uptime: —  •  Volume: —" android:textColor="#64748B" android:textSize="11sp" />
                     </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/permSummary"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="Active: —"
-                        android:textColor="#64748B"
-                        android:textSize="11sp" />
                 </LinearLayout>
-            </LinearLayout>
-        </ScrollView>
+            </ScrollView>
 
-        <!-- TAB 2: INTERACTIVE TV POPUP COMPOSER -->
-        <ScrollView
-            android:id="@+id/tabPopup"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="gone">
-
-            <LinearLayout
+            <!-- TAB 2: NOTIFY (Message Popup | Question Poll | Voice Message) -->
+            <ScrollView
+                android:id="@+id/tabNotify"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_phone_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="14dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:letterSpacing="0.09"
-                        android:text="PUSH POPUP TO TV"
-                        android:textColor="#38BDF8"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Shows on top of any video. Remote OK dismisses &amp; confirms back here."
-                        android:textColor="#94A3B8"
-                        android:textSize="12sp" />
-
-                    <!-- Mode Segmented Toggle -->
+                    <!-- 3-Way Segmented Switch -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
-                        android:layout_marginTop="14dp"
                         android:background="@drawable/bg_seg_track"
                         android:orientation="horizontal"
                         android:padding="3dp">
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/subTabMessage" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_seg_active" android:text="Message" android:textAllCaps="false" android:textColor="#06101B" android:textSize="12sp" android:textStyle="bold" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/subTabQuestion" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_seg_inactive" android:text="Question" android:textAllCaps="false" android:textColor="#CBD5E1" android:textSize="12sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/subTabVoice" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_seg_inactive" android:text="Voice" android:textAllCaps="false" android:textColor="#CBD5E1" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- MESSAGE PANEL -->
+                    <LinearLayout
+                        android:id="@+id/panelMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_phone_card"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="38dp" android:background="@drawable/bg_seg_track" android:orientation="horizontal" android:padding="3dp">
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/modeStickyBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_seg_active" android:text="Popup (OK)" android:textAllCaps="false" android:textColor="#06101B" android:textSize="12sp" android:textStyle="bold" />
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/modeBannerBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_seg_inactive" android:text="Banner (10s)" android:textAllCaps="false" android:textColor="#CBD5E1" android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <EditText android:id="@+id/popupTitleInput" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="12dp" android:background="@drawable/bg_input" android:hint="Title (optional)" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="14sp" />
+                        <EditText android:id="@+id/popupMsgInput" android:layout_width="match_parent" android:layout_height="96dp" android:layout_marginTop="10dp" android:background="@drawable/bg_input" android:gravity="top|start" android:hint="Message to show on TV…" android:inputType="textMultiLine|textCapSentences" android:padding="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="15sp" />
+
+                        <com.google.android.material.chip.ChipGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" app:chipSpacingHorizontal="6dp">
+                            <com.google.android.material.chip.Chip android:id="@+id/chipDinner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dinner ready" android:textColor="#E2E8F0" app:chipBackgroundColor="#1E293B" />
+                            <com.google.android.material.chip.Chip android:id="@+id/chipCome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Come out" android:textColor="#E2E8F0" app:chipBackgroundColor="#1E293B" />
+                            <com.google.android.material.chip.Chip android:id="@+id/chipSleep" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Turn off TV" android:textColor="#E2E8F0" app:chipBackgroundColor="#1E293B" />
+                        </com.google.android.material.chip.ChipGroup>
+
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchChime" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:checked="true" android:text="Chime" android:textColor="#E2E8F0" />
+                            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchTts" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Read aloud" android:textColor="#E2E8F0" />
+                        </LinearLayout>
+
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSendPopup" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:background="@drawable/bg_phone_btn_primary" android:text="Send Popup to TV" android:textAllCaps="false" android:textColor="#06101B" android:textSize="15sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- QUESTION POLL PANEL -->
+                    <LinearLayout
+                        android:id="@+id/panelQuestion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_phone_card"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:visibility="gone">
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ask a question — TV viewer picks an option with the remote." android:textColor="#94A3B8" android:textSize="12sp" />
+                        <EditText android:id="@+id/questionInput" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:background="@drawable/bg_input" android:hint="e.g. Time for dinner?" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="14sp" />
+                        <EditText android:id="@+id/opt1Input" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:hint="Option 1 (required)" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
+                        <EditText android:id="@+id/opt2Input" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:hint="Option 2 (required)" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
+                        <EditText android:id="@+id/opt3Input" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:hint="Option 3 (optional)" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
+                        <EditText android:id="@+id/opt4Input" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:hint="Option 4 (optional)" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSendQuestion" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:background="@drawable/bg_phone_btn_primary" android:text="Send Question to TV" android:textAllCaps="false" android:textColor="#06101B" android:textSize="15sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- VOICE MESSAGE PANEL -->
+                    <LinearLayout
+                        android:id="@+id/panelVoice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_phone_card"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="22dp"
+                        android:visibility="gone">
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Plays straight from RAM on TV (ducks video audio, zero disk storage)." android:textAlignment="center" android:textColor="#94A3B8" android:textSize="12sp" />
+                        <TextView android:id="@+id/voiceTimerText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="00:00" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/voiceStateText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Tap to record (max 60s)" android:textColor="#38BDF8" android:textSize="12sp" />
 
                         <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/modeStickyBtn"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_seg_active"
-                            android:text="Popup (OK Button)"
+                            android:id="@+id/btnRecordVoice"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginTop="18dp"
+                            android:background="@drawable/bg_phone_btn_primary"
+                            android:text="Start Recording"
                             android:textAllCaps="false"
                             android:textColor="#06101B"
-                            android:textSize="12sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/modeBannerBtn"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_seg_inactive"
-                            android:text="Banner (10s)"
+                            android:id="@+id/btnCancelVoice"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_phone_btn"
+                            android:text="Cancel Recording"
                             android:textAllCaps="false"
-                            android:textColor="#CBD5E1"
-                            android:textSize="12sp" />
+                            android:textColor="#FCA5A5"
+                            android:visibility="gone" />
                     </LinearLayout>
 
-                    <EditText
-                        android:id="@+id/popupTitleInput"
+                    <!-- LIVE RECEIPT CARD (shared for Message / Question / Voice) -->
+                    <LinearLayout
+                        android:id="@+id/receiptCard"
                         android:layout_width="match_parent"
-                        android:layout_height="46dp"
-                        android:layout_marginTop="14dp"
-                        android:background="@drawable/bg_input"
-                        android:hint="Title (optional, e.g. Reminder)"
-                        android:paddingHorizontal="14dp"
-                        android:textColor="#FFFFFF"
-                        android:textColorHint="#64748B"
-                        android:textSize="14sp" />
-
-                    <EditText
-                        android:id="@+id/popupMsgInput"
-                        android:layout_width="match_parent"
-                        android:layout_height="104dp"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_input"
-                        android:gravity="top|start"
-                        android:hint="Type message to display on TV screen…"
-                        android:inputType="textMultiLine|textCapSentences"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_phone_card"
+                        android:orientation="vertical"
                         android:padding="14dp"
-                        android:textColor="#FFFFFF"
-                        android:textColorHint="#64748B"
-                        android:textSize="15sp" />
+                        android:visibility="gone">
 
-                    <!-- Quick Presets -->
-                    <com.google.android.material.chip.ChipGroup
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        app:chipSpacingHorizontal="6dp"
-                        app:chipSpacingVertical="4dp">
-
-                        <com.google.android.material.chip.Chip android:id="@+id/chipDinner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dinner ready" android:textColor="#E2E8F0" app:chipBackgroundColor="#1E293B" />
-                        <com.google.android.material.chip.Chip android:id="@+id/chipCome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Come out" android:textColor="#E2E8F0" app:chipBackgroundColor="#1E293B" />
-                        <com.google.android.material.chip.Chip android:id="@+id/chipSleep" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Turn off TV" android:textColor="#E2E8F0" app:chipBackgroundColor="#1E293B" />
-                        <com.google.android.material.chip.Chip android:id="@+id/chipPhone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Check phone" android:textColor="#E2E8F0" app:chipBackgroundColor="#1E293B" />
-                    </com.google.android.material.chip.ChipGroup>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="horizontal">
-
-                        <com.google.android.material.materialswitch.MaterialSwitch
-                            android:id="@+id/switchChime"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:checked="true"
-                            android:text="Chime"
-                            android:textColor="#E2E8F0" />
-
-                        <com.google.android.material.materialswitch.MaterialSwitch
-                            android:id="@+id/switchTts"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Read aloud"
-                            android:textColor="#E2E8F0" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:letterSpacing="0.09" android:text="LAST RECEIPT" android:textColor="#64748B" android:textSize="10sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/receiptBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge_warn" android:paddingHorizontal="10dp" android:paddingVertical="3dp" android:text="SENT" android:textColor="#FBBF24" android:textSize="10sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/receiptDetail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#E2E8F0" android:textSize="13sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDismissPopup" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginTop="8dp" android:background="@drawable/bg_phone_btn" android:paddingHorizontal="14dp" android:text="Dismiss from Phone" android:textAllCaps="false" android:textColor="#FCA5A5" android:textSize="12sp" />
                     </LinearLayout>
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnSendPopup"
-                        android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginTop="14dp"
-                        android:background="@drawable/bg_phone_btn_primary"
-                        android:text="Send Popup to TV"
-                        android:textAllCaps="false"
-                        android:textColor="#06101B"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
                 </LinearLayout>
+            </ScrollView>
 
-                <!-- Live Read-Receipt Card -->
-                <LinearLayout
-                    android:id="@+id/receiptCard"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_phone_card"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:visibility="gone">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:letterSpacing="0.09"
-                            android:text="LAST POPUP RECEIPT"
-                            android:textColor="#64748B"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/receiptBadge"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge_warn"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="3dp"
-                            android:text="SHOWING"
-                            android:textColor="#FBBF24"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/receiptDetail"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="#E2E8F0"
-                        android:textSize="14sp" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnDismissPopup"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_phone_btn"
-                        android:paddingHorizontal="16dp"
-                        android:text="Dismiss from Phone"
-                        android:textAllCaps="false"
-                        android:textColor="#FCA5A5"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
-        </ScrollView>
-
-        <!-- TAB 3: TACTILE REMOTE -->
-        <ScrollView
-            android:id="@+id/tabRemote"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="gone">
-
-            <LinearLayout
+            <!-- TAB 3: REMOTE + QUICK APP LAUNCHER -->
+            <ScrollView
+                android:id="@+id/tabRemote"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
-                <TextView
-                    android:id="@+id/remoteNotice"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
-                    android:background="@drawable/bg_badge_warn"
-                    android:padding="12dp"
-                    android:text="Tip: Enable Accessibility in TvSentinel TV for Back/Home/Sleep, or pair Android TV Remote v2 via Tailscale port 6466."
-                    android:textColor="#FBBF24"
-                    android:textSize="12sp"
-                    android:visibility="gone" />
-
-                <!-- Circular D-Pad Pad -->
-                <FrameLayout
-                    android:layout_width="248dp"
-                    android:layout_height="248dp"
-                    android:background="@drawable/bg_dpad_ring">
-
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnUp" android:layout_width="74dp" android:layout_height="64dp" android:layout_gravity="top|center_horizontal" android:layout_marginTop="10dp" android:background="@android:color/transparent" android:text="▲" android:textColor="#E2E8F0" android:textSize="22sp" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDown" android:layout_width="74dp" android:layout_height="64dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="10dp" android:background="@android:color/transparent" android:text="▼" android:textColor="#E2E8F0" android:textSize="22sp" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnLeft" android:layout_width="64dp" android:layout_height="74dp" android:layout_gravity="start|center_vertical" android:layout_marginStart="10dp" android:background="@android:color/transparent" android:text="◄" android:textColor="#E2E8F0" android:textSize="22sp" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnRight" android:layout_width="64dp" android:layout_height="74dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="10dp" android:background="@android:color/transparent" android:text="►" android:textColor="#E2E8F0" android:textSize="22sp" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnOk" android:layout_width="86dp" android:layout_height="86dp" android:layout_gravity="center" android:background="@drawable/bg_ok_circle" android:text="OK" android:textColor="#06101B" android:textSize="17sp" android:textStyle="bold" />
-                </FrameLayout>
-
-                <!-- Back / Home / Menu / Sleep -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:orientation="horizontal">
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnBack" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="← Back" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnHome" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="⌂ Home" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMenu" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="≡ Apps" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPower" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/bg_phone_btn" android:text="⏻ Sleep" android:textAllCaps="false" android:textColor="#FCA5A5" android:textSize="13sp" />
-                </LinearLayout>
-
-                <!-- Volume Card -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_phone_card"
+                    android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                    <FrameLayout android:layout_width="232dp" android:layout_height="232dp" android:background="@drawable/bg_dpad_ring">
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnUp" android:layout_width="70dp" android:layout_height="60dp" android:layout_gravity="top|center_horizontal" android:layout_marginTop="8dp" android:background="@android:color/transparent" android:text="▲" android:textColor="#E2E8F0" android:textSize="22sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDown" android:layout_width="70dp" android:layout_height="60dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="8dp" android:background="@android:color/transparent" android:text="▼" android:textColor="#E2E8F0" android:textSize="22sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnLeft" android:layout_width="60dp" android:layout_height="70dp" android:layout_gravity="start|center_vertical" android:layout_marginStart="8dp" android:background="@android:color/transparent" android:text="◄" android:textColor="#E2E8F0" android:textSize="22sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnRight" android:layout_width="60dp" android:layout_height="70dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="8dp" android:background="@android:color/transparent" android:text="►" android:textColor="#E2E8F0" android:textSize="22sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnOk" android:layout_width="82dp" android:layout_height="82dp" android:layout_gravity="center" android:background="@drawable/bg_ok_circle" android:text="OK" android:textColor="#06101B" android:textSize="16sp" android:textStyle="bold" />
+                    </FrameLayout>
 
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="VOLUME" android:textColor="#64748B" android:textSize="10sp" android:textStyle="bold" />
-                        <TextView android:id="@+id/volumePctText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#38BDF8" android:textSize="14sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnBack" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="← Back" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnHome" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="⌂ Home" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMenu" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="≡ Apps" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPower" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@drawable/bg_phone_btn" android:text="⏻ Sleep" android:textAllCaps="false" android:textColor="#FCA5A5" android:textSize="12sp" />
                     </LinearLayout>
 
-                    <SeekBar
-                        android:id="@+id/volumeSeek"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:max="100"
-                        android:progressTint="#38BDF8"
-                        android:thumbTint="#7DD3FC" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:orientation="horizontal">
-                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMute" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="Mute" android:textAllCaps="false" android:textColor="#FFFFFF" />
-                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnVolDown" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="Vol −" android:textAllCaps="false" android:textColor="#FFFFFF" />
-                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnVolUp" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@drawable/bg_phone_btn" android:text="Vol +" android:textAllCaps="false" android:textColor="#FFFFFF" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_phone_card" android:orientation="vertical" android:padding="14dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="VOLUME" android:textColor="#64748B" android:textSize="10sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/volumePctText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#38BDF8" android:textSize="13sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <SeekBar android:id="@+id/volumeSeek" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:max="100" android:progressTint="#38BDF8" android:thumbTint="#7DD3FC" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMute" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="Mute" android:textAllCaps="false" android:textColor="#FFFFFF" />
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnVolDown" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="Vol −" android:textAllCaps="false" android:textColor="#FFFFFF" />
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnVolUp" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/bg_phone_btn" android:text="Vol +" android:textAllCaps="false" android:textColor="#FFFFFF" />
+                        </LinearLayout>
                     </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPrev" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="⏮" android:textColor="#FFFFFF" android:textSize="17sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPlayPause" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1.3" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn_primary" android:text="⏯ Play / Pause" android:textAllCaps="false" android:textColor="#06101B" android:textStyle="bold" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnNext" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:background="@drawable/bg_phone_btn" android:text="⏭" android:textColor="#FFFFFF" android:textSize="17sp" />
+                    </LinearLayout>
+
+                    <!-- Built-in TV App Launcher -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+                        <EditText android:id="@+id/appSearchInput" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:layout_marginEnd="8dp" android:background="@drawable/bg_input" android:hint="Search TV apps to launch…" android:paddingHorizontal="12dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnReloadApps" android:layout_width="wrap_content" android:layout_height="42dp" android:background="@drawable/bg_phone_btn" android:paddingHorizontal="14dp" android:text="Load" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/appsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
                 </LinearLayout>
-
-                <!-- Media Controls -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPrev" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn" android:text="⏮" android:textColor="#FFFFFF" android:textSize="18sp" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPlayPause" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1.3" android:layout_marginEnd="6dp" android:background="@drawable/bg_phone_btn_primary" android:text="⏯ Play / Pause" android:textAllCaps="false" android:textColor="#06101B" android:textStyle="bold" />
-                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnNext" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:background="@drawable/bg_phone_btn" android:text="⏭" android:textColor="#FFFFFF" android:textSize="18sp" />
-                </LinearLayout>
-            </LinearLayout>
-        </ScrollView>
-
-        <!-- TAB 4: INSTALLED TV APPS -->
-        <LinearLayout
-            android:id="@+id/tabApps"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <EditText
-                    android:id="@+id/appSearchInput"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="Search TV apps…"
-                    android:paddingHorizontal="14dp"
-                    android:textColor="#FFFFFF"
-                    android:textColorHint="#64748B"
-                    android:textSize="14sp" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnReloadApps"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_phone_btn"
-                    android:paddingHorizontal="14dp"
-                    android:text="Refresh"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <ScrollView
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:layout_marginTop="12dp">
-
-                <LinearLayout
-                    android:id="@+id/appsContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
             </ScrollView>
-        </LinearLayout>
 
-        <!-- TAB 5: NON-DRM SCREEN PREVIEW -->
-        <LinearLayout
-            android:id="@+id/tabScreen"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:visibility="gone">
-
-            <LinearLayout
+            <!-- TAB 4: MEDIA (YouTube/URL + Zero-Disk RAM Gallery Stream) -->
+            <ScrollView
+                android:id="@+id/tabMedia"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_phone_card"
-                android:orientation="vertical"
-                android:padding="14dp">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
-                <ImageView
-                    android:id="@+id/previewImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="220dp"
-                    android:background="#05080F"
-                    android:contentDescription="TV Screen Preview"
-                    android:scaleType="fitCenter" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
 
-                <TextView
-                    android:id="@+id/previewStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Enable Live Screen Preview once on the TV app"
-                    android:textColor="#94A3B8"
-                    android:textSize="12sp" />
+                    <!-- Play YouTube / Web URL -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_phone_card" android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.09" android:text="PLAY YOUTUBE OR LINK" android:textColor="#38BDF8" android:textSize="10sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Or just tap Share → TvSentinel Phone inside YouTube or Gallery!" android:textColor="#94A3B8" android:textSize="12sp" />
+                        <EditText android:id="@+id/urlInput" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp" android:background="@drawable/bg_input" android:hint="https://youtu.be/..." android:inputType="textUri" android:paddingHorizontal="12dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPlayUrl" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp" android:background="@drawable/bg_phone_btn_primary" android:text="Auto-Play on TV" android:textAllCaps="false" android:textColor="#06101B" android:textStyle="bold" />
+                    </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    <!-- Zero-Disk Gallery Streaming -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_phone_card" android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.09" android:text="ZERO-DISK GALLERY STREAM" android:textColor="#38BDF8" android:textSize="10sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Streams in small RAM chunks over Tailscale. Nothing is saved on your TV disk." android:textColor="#94A3B8" android:textSize="12sp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPickPhoto" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="8dp" android:background="@drawable/bg_phone_btn" android:text="Stream Photo" android:textAllCaps="false" android:textColor="#FFFFFF" android:textStyle="bold" />
+                            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPickVideo" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/bg_phone_btn_primary" android:text="Stream Video" android:textAllCaps="false" android:textColor="#06101B" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchAutoPreview"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:checked="true"
-                        android:text="Auto-refresh (~1 fps)"
-                        android:textColor="#E2E8F0" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnRefreshPreview"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:background="@drawable/bg_phone_btn_primary"
-                        android:paddingHorizontal="16dp"
-                        android:text="Snap Now"
-                        android:textAllCaps="false"
-                        android:textColor="#06101B"
-                        android:textStyle="bold" />
+                    <!-- Active Cast Card -->
+                    <LinearLayout android:id="@+id/activeCastCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_phone_card_accent" android:orientation="vertical" android:padding="16dp" android:visibility="gone">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.09" android:text="STREAMING NOW" android:textColor="#34D399" android:textSize="10sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/castTitleText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/castStatsText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="#94A3B8" android:textSize="12sp" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnStopCast" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="10dp" android:background="@drawable/bg_phone_btn" android:text="Stop Streaming &amp; Free RAM" android:textAllCaps="false" android:textColor="#FCA5A5" android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
+            </ScrollView>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Note: Protected DRM apps (Netflix, Prime, Disney+) always output black frames."
-                    android:textColor="#64748B"
-                    android:textSize="11sp" />
+            <!-- TAB 5: ZERO-CONSENT SCREEN PREVIEW -->
+            <LinearLayout
+                android:id="@+id/tabScreen"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_phone_card" android:orientation="vertical" android:padding="14dp">
+                    <ImageView android:id="@+id/previewImage" android:layout_width="match_parent" android:layout_height="220dp" android:background="#05080F" android:contentDescription="TV Screen Preview" android:scaleType="fitCenter" />
+                    <TextView android:id="@+id/previewStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Uses Android 11 zero-consent screenshot (works on static screens!)" android:textColor="#94A3B8" android:textSize="12sp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchAutoPreview" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:checked="true" android:text="Auto (~1 fps)" android:textColor="#E2E8F0" />
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnRefreshPreview" android:layout_width="wrap_content" android:layout_height="40dp" android:background="@drawable/bg_phone_btn_primary" android:paddingHorizontal="16dp" android:text="Snap Now" android:textAllCaps="false" android:textColor="#06101B" android:textStyle="bold" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Note: DRM apps (Netflix, Prime, Hotstar) block screen capture at OS level." android:textColor="#64748B" android:textSize="11sp" />
+                </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
-    </FrameLayout>
+        </FrameLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#1E293B" />
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E293B" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNav"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#0F1624"
-        app:itemIconTint="@color/nav_tint"
-        app:itemTextColor="@color/nav_tint"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/bottom_nav_menu" />
-</LinearLayout>
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0F1624"
+            app:itemIconTint="@color/nav_tint"
+            app:itemTextColor="@color/nav_tint"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/bottom_nav_menu" />
+    </LinearLayout>
 
-    <!-- FIRST-RUN FULL-SCREEN QR PAIRING OVERLAY -->
+    <!-- FIRST-RUN QR PAIRING OVERLAY -->
     <LinearLayout
         android:id="@+id/welcomeOverlay"
         android:layout_width="match_parent"
@@ -794,120 +634,23 @@
         android:padding="28dp"
         android:visibility="gone">
 
-        <ImageView
-            android:layout_width="84dp"
-            android:layout_height="84dp"
-            android:contentDescription="TvSentinel Logo"
-            android:src="@mipmap/ic_launcher" />
+        <ImageView android:layout_width="84dp" android:layout_height="84dp" android:contentDescription="TvSentinel Logo" android:src="@mipmap/ic_launcher" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Pair with your TV" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="Open TvSentinel on your TV and scan the QR code to connect permanently via Tailscale." android:textColor="#94A3B8" android:textSize="14sp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Pair with your TV"
-            android:textColor="#FFFFFF"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:lineSpacingMultiplier="1.25"
-            android:text="Open TvSentinel on your TV and scan the QR code to connect permanently via Tailscale."
-            android:textColor="#94A3B8"
-            android:textSize="14sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_phone_card_accent"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:id="@+id/welcomeStatusBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_badge_muted"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="READY TO SCAN"
-                android:textColor="#38BDF8"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/welcomeStatusText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Works for both Tailscale sign-in (Step 1) and permanent TV pairing (Step 2)."
-                android:textColor="#E2E8F0"
-                android:textSize="13sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:background="@drawable/bg_phone_card_accent" android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/welcomeStatusBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge_muted" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="READY TO SCAN" android:textColor="#38BDF8" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:id="@+id/welcomeStatusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Works for both Tailscale sign-in (Step 1) and permanent TV pairing (Step 2)." android:textColor="#E2E8F0" android:textSize="13sp" />
         </LinearLayout>
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnWelcomeScanQr"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_phone_btn_primary"
-            android:text="Scan TV QR Code"
-            android:textAllCaps="false"
-            android:textColor="#06101B"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnWelcomeScanQr" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="24dp" android:background="@drawable/bg_phone_btn_primary" android:text="Scan TV QR Code" android:textAllCaps="false" android:textColor="#06101B" android:textSize="16sp" android:textStyle="bold" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnWelcomeManual" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="10dp" android:background="@drawable/bg_phone_btn" android:text="Enter IP &amp; PIN Manually" android:textAllCaps="false" android:textColor="#CBD5E1" android:textSize="13sp" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnWelcomeManual"
-            android:layout_width="match_parent"
-            android:layout_height="46dp"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_phone_btn"
-            android:text="Enter IP &amp; PIN Manually"
-            android:textAllCaps="false"
-            android:textColor="#CBD5E1"
-            android:textSize="13sp" />
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Developed by Gaurav Rajpurohit  •  "
-                android:textColor="#64748B"
-                android:textSize="11sp" />
-
-            <TextView
-                android:id="@+id/welcomeLinkGithub"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="GitHub"
-                android:textColor="#38BDF8"
-                android:textSize="11sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="  •  "
-                android:textColor="#64748B"
-                android:textSize="11sp" />
-
-            <TextView
-                android:id="@+id/welcomeLinkLinkedin"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="LinkedIn"
-                android:textColor="#38BDF8"
-                android:textSize="11sp" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Developed by Gaurav Rajpurohit  •  " android:textColor="#64748B" android:textSize="11sp" />
+            <TextView android:id="@+id/welcomeLinkGithub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GitHub" android:textColor="#38BDF8" android:textSize="11sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="  •  " android:textColor="#64748B" android:textSize="11sp" />
+            <TextView android:id="@+id/welcomeLinkLinkedin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LinkedIn" android:textColor="#38BDF8" android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>
