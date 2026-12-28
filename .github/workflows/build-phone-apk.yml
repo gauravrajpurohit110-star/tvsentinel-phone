@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-phone:
     runs-on: ubuntu-latest
@@ -38,8 +41,12 @@ jobs:
       - name: Rename and upload Phone APK
         run: cp app/build/outputs/apk/release/app-release.apk TvSentinel-Phone.apk
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: TvSentinel-Phone
-          path: TvSentinel-Phone.apk
+      - name: Upload APK to GitHub Release (bypasses Actions artifact quota)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest TvSentinel-Phone.apk --clobber
+          else
+            gh release create latest TvSentinel-Phone.apk --title "Latest Build" --notes "Automated TvSentinelPhone cloud build"
+          fi
