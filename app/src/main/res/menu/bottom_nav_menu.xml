@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_monitor" android:icon="@drawable/ic_nav_monitor" android:title="Monitor" />
+    <item android:id="@+id/nav_popup" android:icon="@drawable/ic_nav_popup" android:title="Popup" />
+    <item android:id="@+id/nav_remote" android:icon="@drawable/ic_nav_remote" android:title="Remote" />
+    <item android:id="@+id/nav_apps" android:icon="@drawable/ic_nav_apps" android:title="Apps" />
+    <item android:id="@+id/nav_screen" android:icon="@drawable/ic_nav_screen" android:title="Screen" />
+</menu>

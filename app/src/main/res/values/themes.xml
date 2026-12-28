@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TvSentinelPhone" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">#080C14</item>
+        <item name="colorPrimary">#38BDF8</item>
+        <item name="colorOnPrimary">#06101B</item>
+        <item name="colorSurface">#111827</item>
+        <item name="android:statusBarColor">#0F1624</item>
+        <item name="android:navigationBarColor">#0F1624</item>
+    </style>
+</resources>
